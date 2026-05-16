@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>API</title>
+</head>
+
+<body>
+
+    {% include 'navbar.html' %}
+
+    <div class="container">
+
+        <h1>API SQL Generator</h1>
+
+        <p>
+            Cette API permet de transformer
+            une phrase utilisateur en requête SQL.
+        </p>
+
+        <h2>Exemple :</h2>
+
+        <pre>
+POST /generate-sql
+
+{
+    "question": "Afficher les clients de Rabat"
+}
+        </pre>
+
+        <h2>Réponse :</h2>
+
+        <pre>
+SELECT * FROM clients
+WHERE ville='Rabat';
+        </pre>
+
+    </div>
+
+    {% include 'footer.html' %}
+
+</body>
+
+</html>

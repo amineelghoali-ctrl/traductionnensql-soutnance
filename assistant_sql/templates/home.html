@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueryMind - NLP vers SQL</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/script.js' %}" defer></script>
+</head>
+<body>
+    
+    <main class="app-shell">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">Q</span>
+                <div>
+                    <h1>QueryMind</h1>
+                    <p>Transformez vos questions en requêtes SQL</p>
+                </div>
+            </div>
+
+           <nav class="tabs" aria-label="Sections">
+    <a class="tab is-active" href="#query">Requete</a>
+
+    <a class="tab" href="/historique/">
+        Historique
+    </a>
+</nav>
+        </header>
+
+        <section class="query-section" id="query">
+            <div class="section-heading">
+                <p class="eyebrow">INTELLIGENCE ARTIFICIELLE NLP → SQL</p>
+                <h2>Générez des requêtes SQL automatiquement</h2>
+                <p>Saisissez une requête en langage naturel.
+QueryMind analyse votre demande,
+génère automatiquement la requête SQL
+et affiche les résultats en temps réel.</p>
+            </div>
+
+            <form class="query-form" method="post">
+                {% csrf_token %}
+                <label for="naturalQuery">Question</label>
+                <textarea
+                    id="naturalQuery"
+                    name="question"
+                    rows="6"
+                    placeholder="Ex: Afficher les etudiants de Casablanca"
+                    required
+                >{{ question }}</textarea>
+
+                <div id="loader" class="loader-container">
+
+    <div class="loader-spinner"></div>
+
+    <p>
+        Analyse NLP et génération SQL...
+    </p>
+
+</div>
+
+
+                <div class="actions">
+                    <button type="submit" class="button button-primary">Generer SQL</button>
+                    <button type="button" class="button button-secondary" data-clear-query>Effacer</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="output-grid" id="results" aria-label="Sortie SQL et resultats">
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="panel-kicker">SQL genere</p>
+                        <h2>Requete</h2>
+                    </div>
+                    <button type="button" class="icon-button" data-copy-sql title="Copier la requete SQL" aria-label="Copier la requete SQL">
+                        Copier
+                    </button>
+                </div>
+
+                <pre class="sql-box" id="sqlResult"><code>{% if sql_query %}{{ sql_query }}{% else %}-- La requete SQL apparaitra ici --{% endif %}</code></pre>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="panel-kicker">Execution</p>
+                        <h2>Resultats</h2>
+                    </div>
+                    {% if results %}
+                        <span class="count">{{ results|length }} ligne{{ results|length|pluralize }}</span>
+                    {% endif %}
+                </div>
+
+                {% if error_message %}
+                    <div class="alert" role="alert">{{ error_message }}</div>
+                {% elif results %}
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    {% for key, value in results.0.items %}
+                                        <th scope="col">{{ key }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in results %}
+                                    <tr>
+                                        {% for key, value in row.items %}
+                                            <td>{{ value }}</td>
+                                        {% endfor %}
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <strong>Aucun resultat pour le moment</strong>
+                        <p>Lance une question pour voir le SQL et les lignes retournees.</p>
+                    </div>
+                {% endif %}
+            </article>
+        </section>
+
+        <section class="help-strip" id="help">
+            <div>
+                <h2>Assistant NLP SQL</h2>
+                <p>QueryMind analyse les requêtes en langage naturel
+et génère automatiquement des requêtes SQL
+adaptées à votre base de données.</p>
+            </div>
+            <code>Ex: Afficher les etudiants dont la ville est Casablanca</code>
+        </section>
+    </main>
+</body>
+</html> 

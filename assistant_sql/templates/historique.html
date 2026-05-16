@@ -1,0 +1,203 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Historique - QueryMind</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <main class="app-shell">
+
+        <header class="topbar">
+
+            <div class="brand">
+
+                <span class="brand-mark">
+                    Q
+                </span>
+
+                <div>
+
+                    <h1>
+                        Historique
+                    </h1>
+
+                    <p>
+                        Historique des requêtes SQL générées
+                    </p>
+
+                </div>
+
+            </div>
+
+            <nav class="tabs">
+
+                <a class="tab" href="/">
+                    Requete
+                </a>
+
+                <a class="tab is-active" href="/historique/">
+                    Historique
+                </a>
+
+            </nav>
+
+        </header>
+
+        <section class="query-section">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">
+                    Historique QueryMind
+                </p>
+
+                <h2>
+                    Requêtes SQL récentes
+                </h2>
+
+                <p>
+                    Cette page affiche l’historique
+                    des questions utilisateurs
+                    et des requêtes SQL générées.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="output-grid">
+
+            <article class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <p class="panel-kicker">
+                            Historique
+                        </p>
+
+                        <h2>
+                            Dernières requêtes
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Question
+                                </th>
+
+                                <th>
+                                    SQL généré
+                                </th>
+
+                                <th>
+                                    Statut
+                                </th>
+
+                                <th>
+                                    Date
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for history in histories %}
+
+                            <tr>
+
+                                <td>
+                                    {{ history.human_query }}
+                                </td>
+
+                                <td>
+                                    {{ history.generated_sql }}
+                                </td>
+
+                                <td>
+
+                                    {% if history.success %}
+
+                                        <span class="status success">
+                                            Success
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="status error">
+                                            Error
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+                                    {{ history.created_at|date:"d/m/Y H:i" }}
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <section class="help-strip">
+
+            <div>
+
+                <h2>
+                    Information
+                </h2>
+
+                <p>
+                    L’historique complet des requêtes SQL
+                    est sauvegardé automatiquement
+                    après chaque génération SQL.
+                </p>
+
+            </div>
+
+            <code>
+                QueryMind History System
+            </code>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
