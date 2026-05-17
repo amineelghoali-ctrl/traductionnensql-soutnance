@@ -2,139 +2,124 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QueryMind - NLP vers SQL</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <script src="{% static 'js/script.js' %}" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QueryMind — NLP → SQL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tailwindcss/typography@0.5.9/dist/typography.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.244.0/dist/lucide.min.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap">
+  <style>html{font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial}</style>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script src="{% static 'js/script.js' %}" defer></script>
 </head>
-<body>
-    
-    <main class="app-shell">
-        <header class="topbar">
-            <div class="brand">
-                <span class="brand-mark" aria-hidden="true">Q</span>
-                <div>
-                    <h1>QueryMind</h1>
-                    <p>Transformez vos questions en requêtes SQL</p>
-                </div>
+<body class="bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900 text-slate-800 min-h-screen">
+  <div class="min-h-screen flex">
+    <!-- SIDEBAR -->
+    <aside class="w-72 bg-white bg-opacity-10 backdrop-blur-xl border-r border-white border-opacity-20 p-6 overflow-y-auto shadow-2xl">
+      <!-- Logo & Branding -->
+      <div class="mb-12">
+        <div class="relative mb-4">
+          <div class="absolute -inset-2 bg-gradient-to-r from-white to-slate-200 rounded-xl blur opacity-20"></div>
+          <div class="relative bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-3 flex items-center justify-center border border-white border-opacity-30 shadow-xl">
+            <i data-lucide="database" class="w-8 h-8 text-white"></i>
+          </div>
+        </div>
+        <h1 class="text-3xl font-bold text-white tracking-tight">QueryMind</h1>
+        <p class="text-xs text-white text-opacity-70 mt-2 font-semibold">NLP → SQL Intelligence</p>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="space-y-2">
+        <a href="/historique/" class="flex items-center gap-3 px-4 py-3 rounded-lg text-white text-opacity-80 hover:text-white hover:bg-white hover:bg-opacity-20 transition-all duration-200 group border border-white border-opacity-0 hover:border-opacity-30 backdrop-blur-md">
+          <i data-lucide="history" class="w-5 h-5 group-hover:animate-pulse"></i>
+          <span class="text-sm font-semibold">Historique</span>
+          <i data-lucide="arrow-right" class="w-3 h-3 ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-200"></i>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 p-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-12 gap-6">
+          <!-- Question Panel -->
+          <section class="col-span-7 bg-white bg-opacity-95 backdrop-blur p-7 rounded-2xl shadow-2xl border border-white border-opacity-10 hover:shadow-indigo-500/10 transition-all duration-300">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-1.5 h-7 bg-gradient-to-b from-indigo-600 to-blue-600 rounded-full shadow-lg"></div>
+              <h2 class="text-2xl font-bold text-slate-900">Posez votre question</h2>
             </div>
+            <p class="text-sm text-slate-600 mb-6 ml-5 font-medium">Exprimez-vous en langage naturel — l'IA génère la SQL.</p>
 
-           <nav class="tabs" aria-label="Sections">
-    <a class="tab is-active" href="#query">Requete</a>
+            <form id="nlForm" class="space-y-5">
+              <textarea id="naturalQuery" name="question" rows="6" placeholder="" class="w-full rounded-xl border-2 border-slate-200 p-4 text-sm focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-100 transition-all duration-200 bg-slate-50 hover:bg-white font-medium resize-none shadow-sm hover:shadow-md"></textarea>
 
-    <a class="tab" href="/historique/">
-        Historique
-    </a>
-</nav>
-        </header>
+              <div class="flex flex-wrap gap-3 items-center">
+                <button id="translateBtn" type="submit" class="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-blue-600 text-white px-6 py-2.5 rounded-lg hover:shadow-lg hover:shadow-indigo-500/50 transition-all duration-200 font-semibold active:scale-95 shadow-md border border-indigo-400 border-opacity-30">
+                  <i data-lucide="zap" class="w-4 h-4"></i>
+                  Générer SQL
+                </button>
+                <button id="clearBtn" type="button" class="inline-flex items-center gap-2 bg-white border-2 border-slate-200 px-6 py-2.5 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-all duration-200 font-semibold text-slate-700 active:scale-95 shadow-sm">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  Effacer
+                </button>
 
-        <section class="query-section" id="query">
-            <div class="section-heading">
-                <p class="eyebrow">INTELLIGENCE ARTIFICIELLE NLP → SQL</p>
-                <h2>Générez des requêtes SQL automatiquement</h2>
-                <p>Saisissez une requête en langage naturel.
-QueryMind analyse votre demande,
-génère automatiquement la requête SQL
-et affiche les résultats en temps réel.</p>
-            </div>
-
-            <form class="query-form" method="post">
-                {% csrf_token %}
-                <label for="naturalQuery">Question</label>
-                <textarea
-                    id="naturalQuery"
-                    name="question"
-                    rows="6"
-                    placeholder="Ex: Afficher les etudiants de Casablanca"
-                    required
-                >{{ question }}</textarea>
-
-                <div id="loader" class="loader-container">
-
-    <div class="loader-spinner"></div>
-
-    <p>
-        Analyse NLP et génération SQL...
-    </p>
-
-</div>
-
-
-                <div class="actions">
-                    <button type="submit" class="button button-primary">Generer SQL</button>
-                    <button type="button" class="button button-secondary" data-clear-query>Effacer</button>
+                <div id="loader" class="hidden items-center gap-2 text-sm text-slate-600 ml-auto">
+                  <svg class="w-5 h-5 animate-spin text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path></svg>
+                  <span>Analyse en cours...</span>
                 </div>
+              </div>
             </form>
-        </section>
 
-        <section class="output-grid" id="results" aria-label="Sortie SQL et resultats">
-            <article class="panel">
-                <div class="panel-header">
-                    <div>
-                        <p class="panel-kicker">SQL genere</p>
-                        <h2>Requete</h2>
-                    </div>
-                    <button type="button" class="icon-button" data-copy-sql title="Copier la requete SQL" aria-label="Copier la requete SQL">
-                        Copier
-                    </button>
+            <!-- SQL Result Block -->
+            <div class="mt-8 pt-6 border-t-2 border-slate-100">
+              <div class="flex items-center gap-3 mb-3">
+                <i data-lucide="code" class="w-5 h-5 text-indigo-600"></i>
+                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">SQL générée</h3>
+              </div>
+              <div>
+                <pre id="sqlResult" class="language-sql rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 text-slate-50 p-4 text-sm overflow-auto whitespace-pre-wrap break-words max-h-64 font-mono border border-slate-700 shadow-lg hover:shadow-xl transition-shadow duration-200"><code>-- La requête SQL apparaîtra ici --</code></pre>
+                <div class="mt-3 flex flex-wrap gap-2 justify-end">
+                  <button id="copySql" class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 active:scale-95 shadow-md hover:shadow-lg border border-slate-600 border-opacity-50">
+                    <i data-lucide="copy" class="w-3 h-3"></i>
+                    Copier
+                  </button>
+                  <button id="runSql" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:shadow-lg hover:shadow-emerald-500/50 text-white px-4 py-1.5 rounded-lg text-sm flex items-center gap-2 font-semibold transition-all duration-200 active:scale-95 shadow-md border border-emerald-400 border-opacity-30">
+                    <i data-lucide="play" class="w-4 h-4"></i>
+                    Exécuter et voir les données
+                  </button>
                 </div>
-
-                <pre class="sql-box" id="sqlResult"><code>{% if sql_query %}{{ sql_query }}{% else %}-- La requete SQL apparaitra ici --{% endif %}</code></pre>
-            </article>
-
-            <article class="panel">
-                <div class="panel-header">
-                    <div>
-                        <p class="panel-kicker">Execution</p>
-                        <h2>Resultats</h2>
-                    </div>
-                    {% if results %}
-                        <span class="count">{{ results|length }} ligne{{ results|length|pluralize }}</span>
-                    {% endif %}
-                </div>
-
-                {% if error_message %}
-                    <div class="alert" role="alert">{{ error_message }}</div>
-                {% elif results %}
-                    <div class="table-wrap">
-                        <table>
-                            <thead>
-                                <tr>
-                                    {% for key, value in results.0.items %}
-                                        <th scope="col">{{ key }}</th>
-                                    {% endfor %}
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for row in results %}
-                                    <tr>
-                                        {% for key, value in row.items %}
-                                            <td>{{ value }}</td>
-                                        {% endfor %}
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                {% else %}
-                    <div class="empty-state">
-                        <strong>Aucun resultat pour le moment</strong>
-                        <p>Lance une question pour voir le SQL et les lignes retournees.</p>
-                    </div>
-                {% endif %}
-            </article>
-        </section>
-
-        <section class="help-strip" id="help">
-            <div>
-                <h2>Assistant NLP SQL</h2>
-                <p>QueryMind analyse les requêtes en langage naturel
-et génère automatiquement des requêtes SQL
-adaptées à votre base de données.</p>
+              </div>
             </div>
-            <code>Ex: Afficher les etudiants dont la ville est Casablanca</code>
-        </section>
+          </section>
+
+          <!-- Data Preview Panel -->
+          <aside class="col-span-5 bg-white bg-opacity-95 backdrop-blur p-7 rounded-2xl shadow-2xl border border-white border-opacity-10 hover:shadow-emerald-500/10 transition-all duration-300">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-1.5 h-7 bg-gradient-to-b from-emerald-500 to-teal-600 rounded-full shadow-lg"></div>
+              <h3 class="text-2xl font-bold text-slate-900">Aperçu des données</h3>
+            </div>
+
+            <div class="overflow-x-auto bg-slate-50 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow duration-200">
+              <table id="resultsTable" class="min-w-full text-sm text-left">
+                <thead id="resultsHead" class="bg-gradient-to-r from-emerald-50 to-teal-50 text-slate-700 font-bold border-b-2 border-slate-200 uppercase text-xs tracking-wider"></thead>
+                <tbody id="resultsBody" class="bg-white divide-y divide-slate-200"></tbody>
+              </table>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between bg-gradient-to-r from-slate-50 to-slate-100 p-4 rounded-lg border border-slate-200 shadow-sm hover:shadow-md transition-shadow duration-200">
+              <div id="rowCount" class="text-sm font-bold text-slate-700 uppercase tracking-wider">Aucun résultat</div>
+              <button id="exportCsv" class="bg-gradient-to-r from-blue-500 to-indigo-600 hover:shadow-lg hover:shadow-blue-500/50 text-white px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 active:scale-95 shadow-md border border-blue-400 border-opacity-30">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                Exporter en CSV
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
     </main>
+  </div>
+
+  <script>window.addEventListener('load', ()=>{if(window.lucide)lucide.replace()})</script>
 </body>
-</html> 
+</html>

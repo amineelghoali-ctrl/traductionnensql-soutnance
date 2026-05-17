@@ -11,6 +11,36 @@ from .services.database_service import execute_sql_query
 from .services.llm_service import generate_sql
 
 
+@csrf_exempt
+@require_POST
+def execute_sql(request):
+
+    try:
+        payload = json.loads(request.body.decode("utf-8"))
+    except json.JSONDecodeError:
+        return JsonResponse({"error": "JSON invalide."}, status=400)
+
+    sql = str(payload.get("sql", "")).strip()
+
+    if not sql:
+        return JsonResponse({"error": "Champ 'sql' requis."}, status=400)
+
+    try:
+        results = execute_sql_query(sql)
+
+        if results:
+            columns = list(results[0].keys())
+            rows = [list(r.values()) for r in results]
+        else:
+            columns = []
+            rows = []
+
+        return JsonResponse({"columns": columns, "rows": rows})
+
+    except Exception as exc:
+        return JsonResponse({"error": str(exc)}, status=400)
+
+
 def home(request):
 
     sql_query = ""
